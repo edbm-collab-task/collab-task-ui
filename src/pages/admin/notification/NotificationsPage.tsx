@@ -57,22 +57,22 @@ export default function NotificationsPage() {
     const unreadCount = notifications.filter(n => !n.isRead).length;
 
     return (
-        <div className="mx-auto max-w-3xl">
+        <div className="mx-auto max-w-3xl text-slate-800 dark:text-slate-100">
             <div className="mb-6 flex flex-wrap items-center gap-3 sm:gap-4">
                 <button
                     onClick={() => navigate(-1)}
-                    className="rounded-xl p-2 text-primary/70 transition-colors hover:bg-secondary/40 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+                    className="rounded-xl p-2 text-primary/70 transition-colors hover:bg-secondary/40 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
                 >
                     <ArrowLeft size={20} />
                 </button>
                 <div className="flex items-center gap-3">
-                    <Bell size={24} className="text-primary" />
-                    <h1 className="text-2xl font-bold text-primary">Notifications</h1>
+                    <Bell size={24} className="text-primary dark:text-sky-300" />
+                    <h1 className="text-2xl font-bold text-primary dark:text-slate-100">Notifications</h1>
                 </div>
                 {unreadCount > 0 && (
                     <button
                         onClick={handleMarkAllAsRead}
-                        className="ml-auto flex items-center gap-2 rounded-xl bg-secondary/60 px-4 py-2 text-sm font-medium text-primary transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+                        className="ml-auto flex items-center gap-2 rounded-xl bg-secondary/60 px-4 py-2 text-sm font-medium text-primary transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
                     >
                         <CheckCheck size={16} />
                         Tout marquer lu ({unreadCount})
@@ -82,12 +82,12 @@ export default function NotificationsPage() {
 
             {loading ? (
                 <div className="flex justify-center py-16">
-                    <Spinner size={32} className="text-primary" />
+                    <Spinner size={32} className="text-primary dark:text-sky-300" />
                 </div>
             ) : notifications.length === 0 ? (
-                <div className="rounded-2xl border border-secondary/60 bg-white py-16 text-center shadow-sm">
-                    <Bell size={48} className="mx-auto mb-4 text-primary/30" />
-                    <p className="text-primary/60">Aucune notification pour le moment</p>
+                <div className="rounded-2xl border border-secondary/60 bg-white py-16 text-center shadow-sm dark:border-slate-600 dark:bg-slate-800">
+                    <Bell size={48} className="mx-auto mb-4 text-primary/30 dark:text-sky-300" />
+                    <p className="text-primary/60 dark:text-slate-300">Aucune notification pour le moment</p>
                 </div>
             ) : (
                 <div className="space-y-3">
@@ -102,18 +102,18 @@ export default function NotificationsPage() {
                             }}
                             className={`flex items-start gap-4 rounded-2xl border p-4 transition-colors cursor-pointer ${
                                 !notif.isRead
-                                    ? "border-secondary bg-secondary/30 hover:bg-secondary/50"
-                                    : "border-secondary/60 bg-white hover:bg-secondary/20"
+                                    ? "border-secondary bg-secondary/30 hover:bg-secondary/50 dark:border-sky-800 dark:bg-slate-700 dark:hover:bg-slate-600"
+                                    : "border-secondary/60 bg-white hover:bg-secondary/20 dark:border-slate-600 dark:bg-slate-800 dark:hover:bg-slate-700"
                             }`}
                         >
-                            <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-secondary/40 text-primary ring-1 ring-secondary">
+                            <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-secondary/40 text-primary ring-1 ring-secondary dark:bg-slate-700 dark:text-sky-200 dark:ring-slate-500">
                                 <Icon size={18} />
                             </span>
                             <div className="min-w-0 flex-1">
-                                <p className={`text-sm leading-snug ${!notif.isRead ? "font-semibold text-primary" : "text-primary/70"}`}>
+                                <p className={`text-sm leading-snug ${!notif.isRead ? "font-semibold text-primary dark:text-slate-100" : "text-primary/70 dark:text-slate-300"}`}>
                                     {notif.message}
                                 </p>
-                                <p className="mt-1 text-xs text-primary/50">{formatRelativeTime(notif.createdAt)}</p>
+                                <p className="mt-1 text-xs text-primary/50 dark:text-slate-400">{formatRelativeTime(notif.createdAt)}</p>
                             </div>
                             {!notif.isRead && (
                                 <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-accent" />

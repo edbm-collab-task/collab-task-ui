@@ -91,7 +91,7 @@ function AssigneePicker({ contributors, selectedIds, onToggle }: AssigneePickerP
 
     return (
         <div className="space-y-2">
-            <div className="flex min-h-[56px] flex-wrap items-center gap-2 rounded-xl border border-primary/30 p-3">
+            <div className="flex min-h-[56px] flex-wrap items-center gap-2 rounded-xl border border-primary/30 p-3 dark:border-slate-600 dark:bg-slate-800">
                 {selected.map(c => (
                     <button
                         key={c.userId}
@@ -118,10 +118,10 @@ function AssigneePicker({ contributors, selectedIds, onToggle }: AssigneePickerP
                     onFocus={() => setOpen(true)}
                     onKeyDown={(e) => { if (e.key === "Enter") e.preventDefault(); }}
                     placeholder="Rechercher un membre à assigner…"
-                    className="w-full rounded-xl border border-primary/30 py-2.5 pl-9 pr-3 text-sm text-primary outline-none transition focus:border-primary focus:ring-1 focus:ring-primary/30"
+                    className="w-full rounded-xl border border-primary/30 bg-white py-2.5 pl-9 pr-3 text-sm text-primary outline-none transition placeholder:text-primary/40 focus:border-primary focus:ring-1 focus:ring-primary/30 dark:border-slate-600 dark:bg-slate-800 dark:placeholder:text-slate-400"
                 />
                 {open && (
-                    <div className="absolute z-30 mt-1 max-h-56 w-full overflow-y-auto rounded-xl border border-primary/30 bg-[var(--color-bg)] py-1 shadow-lg custom-scrollbar">
+                    <div className="absolute z-30 mt-1 max-h-56 w-full overflow-y-auto rounded-xl border border-primary/30 bg-[var(--color-bg)] py-1 shadow-lg custom-scrollbar dark:border-slate-600 dark:bg-slate-800">
                         {results.length > 0 ? (
                             results.map(c => (
                                 <button
@@ -405,7 +405,7 @@ export default function TaskModal({
         void onSubmit(form);
     };
 
-    const inputClass = "w-full rounded-xl border border-primary/30 px-4 py-2.5 text-sm text-primary outline-none transition focus:border-primary focus:ring-1 focus:ring-primary/30";
+    const inputClass = "w-full rounded-xl border border-primary/30 bg-white px-4 py-2.5 text-sm text-primary outline-none transition placeholder:text-primary/40 focus:border-primary focus:ring-1 focus:ring-primary/30 dark:border-slate-600 dark:bg-slate-800 dark:placeholder:text-slate-400";
     const labelClass = "mb-1.5 block text-xs font-semibold tracking-wide text-primary/80";
     const obliLabelCalss = labelClass + " text-accent!"
 
@@ -419,12 +419,12 @@ export default function TaskModal({
     return (
         <>
             <div
-                className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--color-bg)]/60 p-4 backdrop-blur-sm"
+                className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--color-bg)]/60 p-4 backdrop-blur-sm dark:bg-black/60"
                 onClick={onClose}
                 style={{ visibility: open ? "visible" : "hidden", pointerEvents: open ? "auto" : "none" }}
             >
                 <div
-                    className="flex max-h-[90vh] w-full max-w-lg flex-col rounded-2xl bg-[var(--color-bg)] shadow-2xl"
+                    className="flex max-h-[90vh] w-full max-w-lg flex-col rounded-2xl bg-[var(--color-bg)] shadow-2xl dark:border dark:border-slate-700 dark:bg-slate-900"
                     onClick={(e) => e.stopPropagation()}
                 >
                     <div className="flex items-center justify-between p-6 pb-4">

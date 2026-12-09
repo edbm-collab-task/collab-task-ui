@@ -311,7 +311,7 @@ const MessageList = ({
                 * scroll.
                 */}
             {isLoadingMore && (
-                <div className="flex shrink-0 items-center justify-center gap-2 py-2 text-xs text-primary/50">
+                <div className="flex shrink-0 items-center justify-center gap-2 py-2 text-xs text-primary/50 dark:text-slate-400">
                     <LoaderCircle
                         size={14}
                         className="animate-spin"
@@ -324,21 +324,21 @@ const MessageList = ({
         <div
             ref={containerRef}
             onScroll={handleScroll}
-            className="min-h-0 flex-1 overflow-y-auto bg-white px-4 py-6 sm:px-6"
+            className="min-h-0 flex-1 overflow-y-auto bg-white px-4 py-6 dark:bg-slate-950 sm:px-6"
         >
             <div className="mx-auto max-w-5xl">
                 {messages.length === 0 ? (
                     <div className="flex min-h-[400px] items-center justify-center text-center">
                         <div>
-                            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-secondary text-primary">
+                            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-secondary text-primary dark:bg-slate-800 dark:text-sky-300">
                                 <MessageCircle size={24} />
                             </div>
 
-                            <p className="mt-3 text-sm font-medium text-primary">
+                            <p className="mt-3 text-sm font-medium text-primary dark:text-slate-200">
                                 Aucun message
                             </p>
 
-                            <p className="mt-1 text-xs text-primary/50">
+                            <p className="mt-1 text-xs text-primary/50 dark:text-slate-400">
                                 Envoyez le premier message.
                             </p>
                         </div>
@@ -379,7 +379,7 @@ const MessageList = ({
                             <div key={message.id}>
                                 {showDate && (
                                     <div className="my-6 flex justify-center">
-                                        <span className="rounded-full border border-secondary/60 bg-secondary/40 px-4 py-1 text-xs font-medium text-primary/70">
+                                        <span className="rounded-full border border-secondary/60 bg-secondary/40 px-4 py-1 text-xs font-medium text-primary/70 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
                                             {label}
                                         </span>
                                     </div>

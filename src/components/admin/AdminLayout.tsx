@@ -26,7 +26,8 @@ export default function AdminLayout() {
     }, [sidebarOpen]);
 
     return (
-        <div className="flex h-screen overflow-hidden bg-gray-100">
+        
+            <div className="flex h-screen overflow-hidden bg-gray-100 dark:bg-gray-950">
 
             {/* Sidebar */}
             <Sidebar
@@ -53,7 +54,7 @@ export default function AdminLayout() {
 
 
                 {/* Content */}
-                <main className="flex-1 overflow-y-auto p-6">
+                <main className="flex-1 overflow-y-auto bg-gray-100 p-6 text-gray-900 dark:bg-gray-950 dark:text-gray-100">
                     <Outlet />
                 </main>
 

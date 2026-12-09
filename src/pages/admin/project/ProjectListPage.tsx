@@ -271,7 +271,7 @@ export default function ProjectListPage() {
                                     )}
                                     <button
                                         onClick={() => navigate(`/admin/projects/${project.projectId}`)}
-                                        className="flex-1 rounded-lg bg-secondary px-3 py-2 text-xs font-semibold text-primary transition hover:bg-primary hover:text-secondary"
+                                        className="project-board-button flex-1 rounded-lg bg-secondary px-3 py-2 text-xs font-semibold text-primary transition hover:bg-primary hover:text-secondary"
                                     >
                                         Voir le tableau
                                     </button>

@@ -192,17 +192,17 @@ const MessageComposer = ({ users, replyMessage, onCancelReply, onSend }: Props) 
     };
 
     return (
-        <div className="shrink-0 border-t border-secondary/60 bg-white px-4 pb-4 pt-3 sm:px-6">
+        <div className="shrink-0 border-t border-secondary/60 bg-white px-4 pb-4 pt-3 dark:border-slate-700 dark:bg-slate-900 sm:px-6">
 
             {/* REPLY MESSAGE */}
             {replyMessage && (
-                <div className="mx-auto mb-2 flex max-w-5xl items-center justify-between rounded-lg border-l-2 border-accent bg-secondary/40 px-3 py-2">
+                <div className="mx-auto mb-2 flex max-w-5xl items-center justify-between rounded-lg border-l-2 border-accent bg-secondary/40 px-3 py-2 dark:bg-slate-800">
                     <div className="min-w-0">
-                        <p className="text-xs font-semibold text-primary">Réponse</p>
-                        <p className="max-w-lg truncate text-xs text-primary/60">{replyMessage.content || "Pièce jointe"}</p>
+                        <p className="text-xs font-semibold text-primary dark:text-slate-100">Réponse</p>
+                        <p className="max-w-lg truncate text-xs text-primary/60 dark:text-slate-300">{replyMessage.content || "Pièce jointe"}</p>
                     </div>
 
-                    <button type="button" onClick={onCancelReply} className="ml-3 rounded-md p-1 text-primary/40 transition-colors hover:bg-secondary/60 hover:text-primary" title="Annuler la réponse">
+                    <button type="button" onClick={onCancelReply} className="ml-3 rounded-md p-1 text-primary/40 transition-colors hover:bg-secondary/60 hover:text-primary dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-white" title="Annuler la réponse">
                         <X size={16} />
                     </button>
                 </div>
@@ -212,15 +212,15 @@ const MessageComposer = ({ users, replyMessage, onCancelReply, onSend }: Props) 
             {files.length > 0 && (
                 <div className="mx-auto mb-3 flex max-w-5xl flex-wrap gap-2">
                     {files.map((file, index) => (
-                        <div key={`${file.name}-${index}`} className="flex items-center gap-2 rounded-lg border border-secondary/50 bg-secondary/40 px-3 py-2">
+                        <div key={`${file.name}-${index}`} className="flex items-center gap-2 rounded-lg border border-secondary/50 bg-secondary/40 px-3 py-2 dark:border-slate-700 dark:bg-slate-800">
                             <FileText size={16} className="shrink-0 text-accent" />
 
                             <div className="flex min-w-0 flex-col">
-                                <span className="max-w-[180px] truncate text-xs text-primary/80">{file.name}</span>
-                                <span className="text-[10px] text-primary/40">{formatFileSizeEnShort(file.size)}</span>
+                                <span className="max-w-[180px] truncate text-xs text-primary/80 dark:text-slate-200">{file.name}</span>
+                                <span className="text-[10px] text-primary/40 dark:text-slate-400">{formatFileSizeEnShort(file.size)}</span>
                             </div>
 
-                            <button type="button" onClick={() => removeFile(index)} className="shrink-0 rounded-md p-0.5 text-primary/40 transition-colors hover:bg-secondary/60 hover:text-accent" title="Supprimer le fichier">
+                            <button type="button" onClick={() => removeFile(index)} className="shrink-0 rounded-md p-0.5 text-primary/40 transition-colors hover:bg-secondary/60 hover:text-accent dark:text-slate-400 dark:hover:bg-slate-700" title="Supprimer le fichier">
                                 <X size={14} />
                             </button>
                         </div>
@@ -229,34 +229,34 @@ const MessageComposer = ({ users, replyMessage, onCancelReply, onSend }: Props) 
             )}
 
             {/* COMPOSER */}
-            <div className="relative mx-auto max-w-5xl rounded-xl border border-primary/20 bg-white shadow-sm transition-colors focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/15">
+            <div className="relative mx-auto max-w-5xl rounded-xl border border-primary/20 bg-white shadow-sm transition-colors focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/15 dark:border-slate-600 dark:bg-slate-800">
 
                 {/* TOOLBAR */}
-                <div className="flex items-center gap-1 border-b border-secondary/40 px-3 py-2">
+                <div className="flex items-center gap-1 border-b border-secondary/40 px-3 py-2 dark:border-slate-700">
 
                     {/* GRAS */}
-                    <button type="button" title="Gras" onMouseDown={(event) => event.preventDefault()} onClick={() => toggleFormat("bold")} className="flex h-7 w-7 items-center justify-center rounded-lg text-primary/50 transition-colors hover:bg-secondary/60 hover:text-primary">
+                    <button type="button" title="Gras" onMouseDown={(event) => event.preventDefault()} onClick={() => toggleFormat("bold")} className="flex h-7 w-7 items-center justify-center rounded-lg text-primary/50 transition-colors hover:bg-secondary/60 hover:text-primary dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white">
                         <Bold size={15} />
                     </button>
 
                     {/* ITALIQUE */}
-                    <button type="button" title="Italique" onMouseDown={(event) => event.preventDefault()} onClick={() => toggleFormat("italic")} className="flex h-7 w-7 items-center justify-center rounded-lg text-primary/50 transition-colors hover:bg-secondary/60 hover:text-primary">
+                    <button type="button" title="Italique" onMouseDown={(event) => event.preventDefault()} onClick={() => toggleFormat("italic")} className="flex h-7 w-7 items-center justify-center rounded-lg text-primary/50 transition-colors hover:bg-secondary/60 hover:text-primary dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white">
                         <Italic size={15} />
                     </button>
 
                     {/* LISTE */}
-                    <button type="button" title="Liste à puces" onMouseDown={(event) => event.preventDefault()} onClick={() => toggleFormat("insertUnorderedList")} className="flex h-7 w-7 items-center justify-center rounded-lg text-primary/50 transition-colors hover:bg-secondary/60 hover:text-primary">
+                    <button type="button" title="Liste à puces" onMouseDown={(event) => event.preventDefault()} onClick={() => toggleFormat("insertUnorderedList")} className="flex h-7 w-7 items-center justify-center rounded-lg text-primary/50 transition-colors hover:bg-secondary/60 hover:text-primary dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white">
                         <List size={15} />
                     </button>
 
                     {/* LIEN */}
-                    <button type="button" title="Lien" onMouseDown={(event) => event.preventDefault()} onClick={addLink} className="flex h-7 w-7 items-center justify-center rounded-lg text-primary/50 transition-colors hover:bg-secondary/60 hover:text-primary">
+                    <button type="button" title="Lien" onMouseDown={(event) => event.preventDefault()} onClick={addLink} className="flex h-7 w-7 items-center justify-center rounded-lg text-primary/50 transition-colors hover:bg-secondary/60 hover:text-primary dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white">
                         <Link size={15} />
                     </button>
                 </div>
 
                 {/* TEXT EDITOR */}
-                <div ref={editorRef} contentEditable={!sending} suppressContentEditableWarning onInput={(event) => { setContent(event.currentTarget.innerHTML); saveSelection(); }} onKeyUp={saveSelection} onMouseUp={saveSelection} onBlur={saveSelection} onKeyDown={keyDown} data-placeholder="Écrire un message..." className="block min-h-[80px] w-full overflow-y-auto px-4 py-3 text-sm text-gray-800 outline-none empty:before:text-primary/40 empty:before:content-[attr(data-placeholder)]" role="textbox" aria-multiline="true" />
+                <div ref={editorRef} contentEditable={!sending} suppressContentEditableWarning onInput={(event) => { setContent(event.currentTarget.innerHTML); saveSelection(); }} onKeyUp={saveSelection} onMouseUp={saveSelection} onBlur={saveSelection} onKeyDown={keyDown} data-placeholder="Écrire un message..." className="block min-h-[80px] w-full overflow-y-auto px-4 py-3 text-sm text-gray-800 outline-none empty:before:text-primary/40 empty:before:content-[attr(data-placeholder)] dark:text-slate-100 dark:empty:before:text-slate-400" role="textbox" aria-multiline="true" />
 
                 {/* BOTTOM ACTIONS */}
                 <div className="flex items-center justify-between px-3 pb-3">
@@ -266,7 +266,7 @@ const MessageComposer = ({ users, replyMessage, onCancelReply, onSend }: Props) 
 
                         {/* FILE */}
                         <Allow perm={PERM.MANAGE_ATTACHMENTS} action={ACT.INSERT}>
-                            <label title="Ajouter un fichier" className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-primary/60 transition-colors hover:bg-secondary/60 hover:text-primary">
+                            <label title="Ajouter un fichier" className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-primary/60 transition-colors hover:bg-secondary/60 hover:text-primary dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white">
                                 <Paperclip size={17} />
 
                                 <input ref={fileRef} type="file" multiple className="hidden" onChange={handleFiles} disabled={sending} />
@@ -274,12 +274,12 @@ const MessageComposer = ({ users, replyMessage, onCancelReply, onSend }: Props) 
                         </Allow>
 
                         {/* EMOJI */}
-                        <button ref={emojiButtonRef} type="button" title="Emoji" aria-expanded={showEmoji} aria-haspopup="dialog" onClick={() => { setShowEmoji((value) => !value); setShowMention(false); }} disabled={sending} className="flex h-8 w-8 items-center justify-center rounded-full text-primary/60 transition-colors hover:bg-secondary/60 hover:text-primary disabled:opacity-40">
+                        <button ref={emojiButtonRef} type="button" title="Emoji" aria-expanded={showEmoji} aria-haspopup="dialog" onClick={() => { setShowEmoji((value) => !value); setShowMention(false); }} disabled={sending} className="flex h-8 w-8 items-center justify-center rounded-full text-primary/60 transition-colors hover:bg-secondary/60 hover:text-primary disabled:opacity-40 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white">
                             <Smile size={18} />
                         </button>
 
                         {/* MENTION */}
-                        <button type="button" title="Mentionner" onClick={() => { setShowMention((value) => !value); setShowEmoji(false); }} disabled={sending} className="flex h-8 w-8 items-center justify-center rounded-full text-primary/60 transition-colors hover:bg-secondary/60 hover:text-primary disabled:opacity-40">
+                        <button type="button" title="Mentionner" onClick={() => { setShowMention((value) => !value); setShowEmoji(false); }} disabled={sending} className="flex h-8 w-8 items-center justify-center rounded-full text-primary/60 transition-colors hover:bg-secondary/60 hover:text-primary disabled:opacity-40 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white">
                             <AtSign size={17} />
                         </button>
 

@@ -10,6 +10,10 @@ import usePermissions from "@/hooks/usePermissions";
 import { PERM } from "@/constants/permissions";
 import { useDashboardPeriod } from "@/hooks/useDashboardPeriod";
 import type { ProjectRes } from "@/types/project";
+import type { TaskRes } from "@/types/task";
+import { taskService } from "@/services/task/task.service";
+import { getOverdueTasks, isCompletedTask } from "@/utils/overdueTasks";
+import type { DashboardRecentProject } from "@/types/dashboard";
 
 import DashboardHeader from "./dashboard/DashboardHeader";
 import DashboardStatsCards from "./dashboard/DashboardStatsCards";
@@ -34,19 +38,46 @@ export default function Dashboard() {
 
     // Project filter
     const [projects, setProjects] = useState<ProjectRes[]>([]);
+    const [projectsLoaded, setProjectsLoaded] = useState(false);
+    const [dashboardTasks, setDashboardTasks] = useState<TaskRes[] | null>(null);
     const [selectedProjectId, setSelectedProjectId] = useState<number | "all">("all");
     const [showProjectDropdown, setShowProjectDropdown] = useState(false);
 
     // Overdue tasks modal
     const [showOverdueModal, setShowOverdueModal] = useState(false);
 
-    // Load projects for filter
+    // Load project and task data used by the dashboard project list.
     useEffect(() => {
         if (!canView) return;
 
-        projectService.getAllIncludingArchived()
-            .then(setProjects)
-            .catch(console.error);
+        let cancelled = false;
+        const loadDashboardData = async () => {
+            const [projectResult, taskResult] = await Promise.allSettled([
+                projectService.getAllIncludingArchived(),
+                taskService.getAll(),
+            ]);
+
+            if (cancelled) return;
+
+            if (projectResult.status === "fulfilled") {
+                setProjects(projectResult.value);
+                setProjectsLoaded(true);
+            } else {
+                console.error("Impossible de charger les projets du tableau de bord.", projectResult.reason);
+            }
+
+            if (taskResult.status === "fulfilled") {
+                setDashboardTasks(taskResult.value);
+            } else {
+                console.error("Impossible de charger les tâches du tableau de bord.", taskResult.reason);
+            }
+        };
+
+        void loadDashboardData();
+
+        return () => {
+            cancelled = true;
+        };
     }, [canView]);
 
     useEffect(() => {
@@ -89,6 +120,49 @@ export default function Dashboard() {
         return () => { cancelled = true; };
     }, [canView, shouldFetch, periodParams, selectedProjectId, reloadKey]);
 
+    const empty = statsUnavailable || !data;
+    const visibleProjects = projects.filter(project =>
+        selectedProjectId === "all"
+            ? project.isActive
+            : project.projectId === selectedProjectId
+    );
+    const visibleProjectIds = new Set(visibleProjects.map(project => project.projectId));
+    const visibleTasks = dashboardTasks?.filter(task => visibleProjectIds.has(task.projectId)) ?? [];
+    const recentProjects: DashboardRecentProject[] = visibleProjects
+        .map(project => {
+            const projectTasks = visibleTasks.filter(task => task.projectId === project.projectId);
+            const completedTasks = projectTasks.filter(isCompletedTask).length;
+
+            return {
+                projectId: project.projectId,
+                title: project.title,
+                ownerName: project.ownerName,
+                progress: projectTasks.length === 0 ? 0 : Math.round((completedTasks / projectTasks.length) * 100),
+            };
+        })
+        .slice(0, 5);
+    const overdueTasks = dashboardTasks
+        ? getOverdueTasks(visibleTasks)
+        : null;
+    const overdueCount = overdueTasks?.length ?? data?.stats?.overdueTasks ?? 0;
+    const completedTaskCount = visibleTasks.filter(isCompletedTask).length;
+    const cardStats = data
+        ? {
+            ...data.stats,
+            ...(projectsLoaded ? { projects: visibleProjects.length } : {}),
+            overdueTasks: overdueCount,
+        }
+        : projectsLoaded
+          ? {
+              projects: visibleProjects.length,
+              tasks: visibleTasks.length,
+              completedTasks: completedTaskCount,
+              overdueTasks: overdueCount,
+              totalUsers: 0,
+              totalContributors: 0,
+          }
+          : null;
+
     if (!canView) {
         return (
             <div className="flex h-64 flex-col items-center justify-center gap-3 rounded-2xl border border-gray-200 bg-white shadow-sm">
@@ -122,7 +196,7 @@ export default function Dashboard() {
                     onProjectChange={setSelectedProjectId}
                     showProjectDropdown={showProjectDropdown}
                     setShowProjectDropdown={setShowProjectDropdown}
-                    overdueCount={0}
+                    overdueCount={overdueTasks?.length ?? 0}
                     onOverdueClick={() => setShowOverdueModal(true)}
                 />
                 <div className="flex h-64 flex-col items-center justify-center gap-3 rounded-2xl border border-gray-200 bg-white shadow-sm">
@@ -139,10 +213,6 @@ export default function Dashboard() {
         );
     }
 
-    const empty = statsUnavailable || !data;
-    const overdueCount = data?.stats?.overdueTasks ?? 0;
-
-    
     return (
         <div className={`space-y-6 w-full max-w-full overflow-hidden box-border transition-opacity duration-150 ${refreshing ? "opacity-50" : ""}`}>
 
@@ -164,8 +234,9 @@ export default function Dashboard() {
 
 
             <DashboardStatsCards 
-                stats={empty ? null : data.stats}
+                stats={cardStats}
                 evolution={empty ? null : data.evolution}
+                overdueCount={overdueCount}
                 onOverdueClick={() => setShowOverdueModal(true)} />
 
             <ActivityEvolutionChart
@@ -182,12 +253,13 @@ export default function Dashboard() {
             </div>
 
             <RecentProjects
-                projects={empty ? null : data.recentProjects}
+                projects={projectsLoaded ? recentProjects : empty ? null : data.recentProjects}
             />
 
             {showOverdueModal && (
                 <OverdueTasksModal
                     projectId={selectedProjectId === "all" ? undefined : selectedProjectId}
+                    tasks={overdueTasks ?? undefined}
                     onClose={() => setShowOverdueModal(false)}
                 />
             )}

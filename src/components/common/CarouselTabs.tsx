@@ -18,7 +18,7 @@ export function CarouselTabs({ tabs, activeId, onChange, children }: CarouselTab
     const gridCols = tabs.length === 2 ? "grid-cols-2" : "grid-cols-3";
     return (
         <div className="space-y-4">
-            <div className={`grid ${gridCols} gap-1 rounded-xl bg-[var(--color-bg)] p-1`}>
+            <div className={`grid ${gridCols} gap-1 rounded-xl bg-[var(--color-bg)] p-1 dark:bg-slate-800`}>
                 {tabs.map(tab => {
                     const Icon = tab.icon;
                     const active = tab.id === activeId;

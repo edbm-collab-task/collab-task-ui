@@ -15,6 +15,10 @@ import { useDashboardPeriod } from "@/hooks/useDashboardPeriod";
 import { ACT } from "@/constants/actions";
 import { PERM } from "@/constants/permissions";
 import { getRoleLabel } from "@/constants/roleLabels";
+import { taskService } from "@/services/task/task.service";
+import { projectService } from "@/services/project/project.service";
+import type { TaskRes } from "@/types/task";
+import { getOverdueTasks } from "@/utils/overdueTasks";
 
 interface StatCardProps {
     title: string;
@@ -73,6 +77,35 @@ export default function AdminDashboard() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const [showOverdueModal, setShowOverdueModal] = useState(false);
+    const [overdueTasks, setOverdueTasks] = useState<TaskRes[] | null>(null);
+
+    useEffect(() => {
+        let cancelled = false;
+
+        const loadOverdueTasks = async () => {
+            try {
+                const [allTasks, activeProjects] = await Promise.all([
+                    taskService.getAll(),
+                    projectService.getAll(),
+                ]);
+                if (cancelled) return;
+
+                const activeProjectIds = new Set(activeProjects.map((project) => project.projectId));
+                const activeTasks = allTasks.filter((task) => activeProjectIds.has(task.projectId));
+                setOverdueTasks(getOverdueTasks(activeTasks));
+            } catch (loadError) {
+                if (!cancelled) {
+                    console.error("Impossible de charger les tâches en retard du tableau de bord.", loadError);
+                    setOverdueTasks(null);
+                }
+            }
+        };
+
+        void loadOverdueTasks();
+        return () => {
+            cancelled = true;
+        };
+    }, []);
 
     useEffect(() => {
         let cancelled = false;
@@ -237,12 +270,12 @@ export default function AdminDashboard() {
                 />
                 <StatCard
                     title="Tâches en retard"
-                    value={data.overdueTasks}
+                    value={overdueTasks?.length ?? data.overdueTasks}
                     icon={<AlertCircle size={22} className="text-accent" />}
                     color="bg-accent/15 ring-1 ring-accent/40"
-                    highlighted={data.overdueTasks > 0}
+                    highlighted={(overdueTasks?.length ?? data.overdueTasks) > 0}
                     onClick={() => setShowOverdueModal(true)}
-                    sparklineData={generateIncreasingSparkline(data.overdueTasks, 7)}
+                    sparklineData={generateIncreasingSparkline(overdueTasks?.length ?? data.overdueTasks, 7)}
                 />
                 <StatCard
                     title="Tâches terminées"
@@ -369,7 +402,7 @@ export default function AdminDashboard() {
             </div>
 
             {showOverdueModal && (
-                <OverdueTasksModal onClose={() => setShowOverdueModal(false)} />
+                <OverdueTasksModal tasks={overdueTasks ?? undefined} onClose={() => setShowOverdueModal(false)} />
             )}
         </div>
     );

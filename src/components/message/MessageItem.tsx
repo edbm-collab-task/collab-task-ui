@@ -138,7 +138,7 @@ const MessageItem = ({ message, sender, replyMessage, onReply, onDelete, onCopy 
 
                     if (isImageAttachment(attachment)) {
                         return (
-                            <div key={attachment.id ?? `${attachment.name}-${attachment.url}`} className="overflow-hidden max-w-full rounded-xl border border-black/10 bg-bg">
+                            <div key={attachment.id ?? `${attachment.name}-${attachment.url}`} className="overflow-hidden max-w-full rounded-xl border border-black/10 bg-bg dark:border-slate-600 dark:bg-slate-800">
                                 <a href={url} target="_blank" rel="noopener noreferrer" title={attachment.name} className="flex">
                                     <img
                                         src={url}
@@ -150,13 +150,13 @@ const MessageItem = ({ message, sender, replyMessage, onReply, onDelete, onCopy 
                                     />
                                 </a>
 
-                                <div className="flex items-center justify-between gap-3 border-t border-secondary/40 px-3 py-2">
+                                <div className="flex items-center justify-between gap-3 border-t border-secondary/40 px-3 py-2 dark:border-slate-700">
                                     <div className="min-w-0">
-                                        <p className="truncate text-xs font-medium text-gray-700">
+                                        <p className="truncate text-xs font-medium text-gray-700 dark:text-slate-200">
                                             {attachment.name}
                                         </p>
 
-                                        <p className="text-[10px] text-gray-400">
+                                        <p className="text-[10px] text-gray-400 dark:text-slate-400">
                                             {formatFileSizeEn(attachment.size)}
                                         </p>
                                     </div>
@@ -177,18 +177,18 @@ className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-gra
                     return (
                         <div
                             key={attachment.id ?? `${attachment.name}-${attachment.url}`}
-                            className={`flex w-[280px] max-w-full items-center gap-3 rounded-xl border px-3 py-3 ${mine ? "border-white/25 bg-primary/30" : "border-gray-200 bg-white"}`}
+                            className={`flex w-[280px] max-w-full items-center gap-3 rounded-xl border px-3 py-3 ${mine ? "border-white/25 bg-primary/30" : "border-gray-200 bg-white dark:border-slate-600 dark:bg-slate-800"}`}
                         >
                             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg">
                                 {getFileIcon(attachment.type)}
                             </div>
 
                             <div className="min-w-0 flex-1">
-                                <p className={`truncate text-sm font-medium ${mine ? "text-white" : "text-gray-800"}`} title={attachment.name}>
+                                <p className={`truncate text-sm font-medium ${mine ? "text-white" : "text-gray-800 dark:text-slate-100"}`} title={attachment.name}>
                                     {attachment.name}
                                 </p>
 
-                                <p className={`mt-0.5 text-[11px] ${mine ? "text-secondary" : "text-gray-400"}`}>
+                                <p className={`mt-0.5 text-[11px] ${mine ? "text-secondary" : "text-gray-400 dark:text-slate-400"}`}>
                                     {formatFileSizeEn(attachment.size)}
                                 </p>
                             </div>
@@ -243,13 +243,13 @@ className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-gra
                     {avatar}
 
                     <div className="flex min-w-0 flex-col items-start">
-                        <p className="mb-1.5 px-2 text-xs font-medium text-primary/60">
+                        <p className="mb-1.5 px-2 text-xs font-medium text-primary/60 dark:text-slate-400">
                             {fullName || "Utilisateur"}
                         </p>
 
                         {replyMessage && (
-                            <div className="mb-1 max-w-[220px] rounded-lg border-l-2 border-accent bg-secondary/40 px-3 py-2 text-left text-xs text-primary/60 sm:max-w-[300px]">
-                                <p className="font-medium text-primary">
+                            <div className="mb-1 max-w-[220px] rounded-lg border-l-2 border-accent bg-secondary/40 px-3 py-2 text-left text-xs text-primary/60 dark:bg-slate-800 dark:text-slate-300 sm:max-w-[300px]">
+                                <p className="font-medium text-primary dark:text-slate-100">
                                     Réponse
                                 </p>
 
@@ -266,10 +266,10 @@ className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-gra
                             </div>
                         )}
 
-                        <div className="w-fit max-w-full rounded-2xl rounded-bl-md bg-bg px-4 py-2.5 text-gray-800 ring-1 ring-black/5">
+                        <div className="w-fit max-w-full rounded-2xl rounded-bl-md bg-bg px-4 py-2.5 text-gray-800 ring-1 ring-black/5 dark:bg-slate-800 dark:text-slate-100 dark:ring-slate-700">
                             {renderMessageContent(false)}
 
-                            <div className="mt-1 text-left text-[10px] text-primary/40">
+                            <div className="mt-1 text-left text-[10px] text-primary/40 dark:text-slate-400">
                                 {messageTime}
                             </div>
                         </div>
@@ -290,8 +290,8 @@ className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-gra
             {isMine && (
                 <div className="flex max-w-[85%] flex-col items-end sm:max-w-[75%]">
                     {replyMessage && (
-                        <div className="mb-1 max-w-[220px] rounded-lg border-r-2 border-accent bg-secondary/40 px-3 py-2 text-right text-xs text-primary/60 sm:max-w-[300px]">
-                            <p className="font-medium text-primary">
+                        <div className="mb-1 max-w-[220px] rounded-lg border-r-2 border-accent bg-secondary/40 px-3 py-2 text-right text-xs text-primary/60 dark:bg-slate-800 dark:text-slate-300 sm:max-w-[300px]">
+                            <p className="font-medium text-primary dark:text-slate-100">
                                 Réponse
                             </p>
 

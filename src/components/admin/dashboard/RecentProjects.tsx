@@ -42,7 +42,7 @@ export default function RecentProjects({ projects }: Props) {
                         <li
                             key={project.projectId}
                             onClick={() => navigate(`/admin/projects/${project.projectId}`)}
-                            className="cursor-pointer py-3 transition-all duration-200 hover:bg-gray-50 hover:px-3 rounded-lg"
+                            className="cursor-pointer rounded-lg py-3 transition-all duration-200 hover:bg-gray-50 hover:px-3 dark:hover:bg-slate-700"
                         >
                             <div className="flex items-center justify-between gap-3">
                                 <div className="min-w-0">
@@ -51,7 +51,7 @@ export default function RecentProjects({ projects }: Props) {
                                 </div>
                                 <span className="text-sm font-bold text-gray-700">{project.progress}%</span>
                             </div>
-                            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-bg">
+                            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-bg dark:bg-slate-600">
                                 <div
                                     className={`h-full rounded-full ${project.progress === 100 ? "bg-primary" : "bg-accent"}`}
                                     style={{ width: `${project.progress}%` }}

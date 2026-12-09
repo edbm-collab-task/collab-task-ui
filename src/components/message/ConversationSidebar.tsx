@@ -117,7 +117,7 @@ const ConversationSidebar = ({
         const renderLastMessage = (message: Message | null | undefined) => {
             if (!message) {
                 return (
-                    <span className="text-xs text-gray-400">
+                    <span className="text-xs text-gray-400 dark:text-slate-400">
                         Commencez à discuter...
                     </span>
                 );
@@ -125,7 +125,7 @@ const ConversationSidebar = ({
     
             if (message.deleted) {
                 return (
-                    <span className="text-xs italic text-gray-400">
+                    <span className="text-xs italic text-gray-400 dark:text-slate-400">
                         Message supprimé
                     </span>
                 );
@@ -137,7 +137,7 @@ const ConversationSidebar = ({
                 message.attachments.length > 0
             ) {
                 return (
-                    <span className="flex items-center gap-1 text-xs text-gray-500">
+                    <span className="flex items-center gap-1 text-xs text-gray-500 dark:text-slate-300">
                         <Paperclip size={12} className="shrink-0" />
                         Pièce jointe
                     </span>
@@ -149,22 +149,22 @@ const ConversationSidebar = ({
             }
     
             return (
-                <span className="truncate text-xs text-gray-500">
+                <span className="truncate text-xs text-gray-500 dark:text-slate-300">
                     {toPlainText(message.content)}
                 </span>
             );
         };
 
     return (
-        <aside className="flex h-full w-full shrink-0 flex-col border-r border-secondary/60 bg-bg md:w-[300px] lg:w-[320px]">
+        <aside className="flex h-full w-full shrink-0 flex-col border-r border-secondary/60 bg-bg dark:border-slate-700 dark:bg-slate-900 md:w-[300px] lg:w-[320px]">
             {/* Header */}
-            <div className="flex h-[72px] items-center justify-between border-b border-secondary/60 px-3 sm:px-4">
+            <div className="flex h-[72px] items-center justify-between border-b border-secondary/60 px-3 dark:border-slate-700 sm:px-4">
                 <div>
-                    <h1 className="text-lg font-semibold text-primary">
+                    <h1 className="text-lg font-semibold text-primary dark:text-slate-100">
                         Messages
                     </h1>
 
-                    <p className="text-xs text-primary/50">
+                    <p className="text-xs text-primary/50 dark:text-slate-400">
                         {conversations.length} conversations
                     </p>
                 </div>
@@ -174,7 +174,7 @@ const ConversationSidebar = ({
                         type="button"
                         onClick={onNewConversation}
                         title="Nouvelle conversation"
-                        className="flex h-9 w-9 items-center justify-center rounded-lg text-primary/60 transition-colors hover:bg-secondary/60 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+                        className="flex h-9 w-9 items-center justify-center rounded-lg text-primary/60 transition-colors hover:bg-secondary/60 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white"
                     >
                         <MessageSquarePlus size={18} />
                     </button>
@@ -183,7 +183,7 @@ const ConversationSidebar = ({
                         type="button"
                         onClick={onCreateGroup}
                         title="Créer un groupe"
-                        className="flex h-9 w-9 items-center justify-center rounded-lg text-primary/60 transition-colors hover:bg-secondary/60 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+                        className="flex h-9 w-9 items-center justify-center rounded-lg text-primary/60 transition-colors hover:bg-secondary/60 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white"
                     >
                         <Users size={18} />
                     </button>
@@ -192,10 +192,10 @@ const ConversationSidebar = ({
 
             {/* Recherche */}
             <div className="p-3">
-                <div className="flex h-10 items-center gap-2 rounded-xl border border-secondary/60 bg-white px-3 transition-colors focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/15">
+                <div className="flex h-10 items-center gap-2 rounded-xl border border-secondary/60 bg-white px-3 transition-colors focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/15 dark:border-slate-600 dark:bg-slate-800">
                     <Search
                         size={17}
-                        className="text-primary/40"
+                        className="text-primary/40 dark:text-slate-400"
                     />
 
                     <input
@@ -204,7 +204,7 @@ const ConversationSidebar = ({
                             setSearch(event.target.value)
                         }
                         placeholder="Rechercher..."
-                        className="w-full bg-transparent text-sm outline-none placeholder:text-gray-400"
+                        className="w-full bg-transparent text-sm text-slate-800 outline-none placeholder:text-gray-400 dark:text-slate-100 dark:placeholder:text-slate-400"
                     />
                 </div>
 
@@ -214,8 +214,8 @@ const ConversationSidebar = ({
                         onClick={() => setShowArchived(false)}
                         className={`flex-1 rounded-lg px-3 py-2 text-xs font-medium transition-colors ${
                             !showArchived
-                                ? "bg-secondary text-primary"
-                                : "text-primary/60 hover:bg-secondary/50 hover:text-primary"
+                                ? "bg-secondary text-primary dark:bg-sky-800 dark:text-white"
+                                : "text-primary/60 hover:bg-secondary/50 hover:text-primary dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
                         }`}
                     >
                         Discussions
@@ -226,8 +226,8 @@ const ConversationSidebar = ({
                         onClick={() => setShowArchived(true)}
                         className={`flex items-center justify-center gap-1 rounded-lg px-3 py-2 text-xs font-medium transition-colors ${
                             showArchived
-                                ? "bg-secondary text-primary"
-                                : "text-primary/60 hover:bg-secondary/50 hover:text-primary"
+                                ? "bg-secondary text-primary dark:bg-sky-800 dark:text-white"
+                                : "text-primary/60 hover:bg-secondary/50 hover:text-primary dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
                         }`}
                     >
                         <Archive size={13} />
@@ -240,18 +240,18 @@ const ConversationSidebar = ({
             <div className="min-h-0 flex-1 overflow-y-auto px-2 py-2">
                 {filtered.length === 0 ? (
                     <div className="px-4 py-14 text-center">
-                        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-secondary text-primary">
+                        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-secondary text-primary dark:bg-slate-800 dark:text-sky-300">
                             <Inbox size={22} />
                         </div>
 
-                        <p className="mt-3 text-sm font-medium text-primary">
+                        <p className="mt-3 text-sm font-medium text-primary dark:text-slate-200">
                             Aucune conversation
                         </p>
 
                         <button
                             type="button"
                             onClick={onNewConversation}
-                            className="mt-2 text-xs font-medium text-accent transition-colors hover:text-primary hover:underline"
+                            className="mt-2 text-xs font-medium text-accent transition-colors hover:text-primary hover:underline dark:text-pink-300 dark:hover:text-white"
                         >
                             Commencer une discussion
                         </button>
@@ -299,8 +299,8 @@ const ConversationSidebar = ({
                                 }
                                 className={`mb-1 flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left transition-colors ${
                                     active
-                                        ? "bg-secondary"
-                                        : "hover:bg-secondary/50"
+                                        ? "bg-secondary dark:bg-slate-700"
+                                        : "hover:bg-secondary/50 dark:hover:bg-slate-800"
                                 }`}
                             >
                                 {/* Avatar */}
@@ -320,8 +320,8 @@ const ConversationSidebar = ({
                                                 <div
                                                     className={`hidden h-full w-full items-center justify-center text-sm font-semibold ${
                                                         active
-                                                            ? "bg-primary/15 text-primary"
-                                                            : "bg-secondary/70 text-primary"
+                                                            ? "bg-primary/15 text-primary dark:bg-sky-900 dark:text-sky-100"
+                                                            : "bg-secondary/70 text-primary dark:bg-slate-700 dark:text-slate-100"
                                                     }`}
                                                 >
                                                     {conversation.type ===
@@ -336,8 +336,8 @@ const ConversationSidebar = ({
                                             <div
                                                 className={`flex h-full w-full items-center justify-center text-sm font-semibold ${
                                                     active
-                                                        ? "bg-primary/15 text-primary"
-                                                        : "bg-secondary/70 text-primary"
+                                                        ? "bg-primary/15 text-primary dark:bg-sky-900 dark:text-sky-100"
+                                                        : "bg-secondary/70 text-primary dark:bg-slate-700 dark:text-slate-100"
                                                 }`}
                                             >
                                                 {conversation.type ===
@@ -353,14 +353,14 @@ const ConversationSidebar = ({
                                     {conversation.type ===
                                         "private" &&
                                         user?.online && (
-                                            <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-white bg-green-500" />
+                                            <span                                             className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-white bg-green-500 dark:border-slate-900" />
                                         )}
                                 </div>
 
                                 {/* Informations */}
                                 <div className="min-w-0 flex-1">
                                     <div className="flex items-center gap-2">
-                                        <p className="truncate text-sm font-semibold text-primary">
+                                        <p className="truncate text-sm font-semibold text-primary dark:text-slate-100">
                                             {displayName}
                                         </p>
 
@@ -378,7 +378,7 @@ const ConversationSidebar = ({
                                             {renderLastMessage(last)}
                                         </div>
 
-                                        <span className="shrink-0 text-[10px] text-primary/40">
+                                        <span className="shrink-0 text-[10px] text-primary/40 dark:text-slate-400">
                                             {lastMessageTime}
                                         </span>
                                     </div>

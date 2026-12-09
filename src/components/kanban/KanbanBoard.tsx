@@ -56,27 +56,27 @@ function getStatusStyle(status: Status): { column: string; dot: string } {
     const id = status.statusId;
 
     const styleMap: Record<number, { column: string; dot: string }> = {
-        1: { column: "bg-gray-50 border-gray-200", dot: "bg-gray-400" },
-        2: { column: "bg-blue-50 border-blue-200", dot: "bg-blue-400" },
-        3: { column: "bg-amber-50 border-amber-200", dot: "bg-amber-400" },
-        4: { column: "bg-green-50 border-green-200", dot: "bg-green-400" },
+        1: { column: "bg-gray-50 border-gray-200 kanban-status-todo", dot: "bg-gray-400" },
+        2: { column: "bg-blue-50 border-blue-200 kanban-status-progress", dot: "bg-blue-400" },
+        3: { column: "bg-amber-50 border-amber-200 kanban-status-review", dot: "bg-amber-400" },
+        4: { column: "bg-green-50 border-green-200 kanban-status-done", dot: "bg-green-400" },
     };
 
     if (id && styleMap[id]) return styleMap[id];
 
     if (name.includes("todo") || name.includes("à faire")) {
-        return { column: "bg-gray-50 border-gray-200", dot: "bg-gray-400" };
+        return { column: "bg-gray-50 border-gray-200 kanban-status-todo", dot: "bg-gray-400" };
     }
     if (name.includes("progress") || name.includes("en cours")) {
-        return { column: "bg-blue-50 border-blue-200", dot: "bg-blue-400" }
+        return { column: "bg-blue-50 border-blue-200 kanban-status-progress", dot: "bg-blue-400" }
     }
     if (name.includes("review") || name.includes("relecture")) {
-        return { column: "bg-amber-50 border-amber-200", dot: "bg-amber-400" };
+        return { column: "bg-amber-50 border-amber-200 kanban-status-review", dot: "bg-amber-400" };
     }
     if (name.includes("done") || name.includes("terminé")) {
-        return { column: "bg-green-50 border-green-200", dot: "bg-green-400" };
+        return { column: "bg-green-50 border-green-200 kanban-status-done", dot: "bg-green-400" };
     }
-    return { column: "bg-gray-50 border-gray-200", dot: "bg-gray-400" };
+    return { column: "bg-gray-50 border-gray-200 kanban-status-todo", dot: "bg-gray-400" };
 }
 
 export default function KanbanBoard({

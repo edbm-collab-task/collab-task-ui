@@ -46,7 +46,7 @@ export function ConfirmPopup({
             }`}
         >
             <div
-                className={`bg-white rounded-lg p-6 max-w-sm w-full shadow-lg transition-all duration-200 ${
+                className={`bg-white rounded-lg p-6 max-w-sm w-full shadow-lg transition-all duration-200 dark:border dark:border-slate-700 dark:bg-slate-900 ${
                     visible ? "opacity-100 scale-100" : "opacity-0 scale-95"
                 }`}
             >

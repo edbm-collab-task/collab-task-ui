@@ -6,16 +6,17 @@ interface Props {
     stats: DashboardStats | null;
     evolution?: DashboardEvolution | null;
     onOverdueClick?: () => void;
+    overdueCount?: number;
 }
 
-export default function DashboardStatsCards({ stats, evolution = null, onOverdueClick }: Props) {
+export default function DashboardStatsCards({ stats, evolution = null, onOverdueClick, overdueCount }: Props) {
 
     const cards = [
         { label: "Projets", value: stats?.projects, icon: FolderKanban, iconClass: "text-accent", color: "#6366f1", sparkline: generateIncreasingSparkline(stats?.projects ?? 0, 7) },
         { label: "Contributeurs", value: stats?.totalContributors, icon: Users, iconClass: "text-accent", color: "#a855f7", sparkline: generateIncreasingSparkline(stats?.totalContributors ?? 0, 7) },
         { label: "Tâches", value: stats?.tasks, icon: ListTodo, iconClass: "text-accent", color: "#f59e0b", sparkline: getSparklineFromEvolution(evolution, "tasks", stats?.tasks ?? 0) },
         { label: "Terminées", value: stats?.completedTasks, icon: CircleCheck, iconClass: "text-accent", color: "#10b981", sparkline: getSparklineFromEvolution(evolution, "completed", stats?.completedTasks ?? 0) },
-        { label: "En retard", value: stats?.overdueTasks, icon: Clock3, iconClass: "bg-accent text-white", color: "#ef4444" },
+        { label: "En retard", value: overdueCount ?? stats?.overdueTasks, icon: Clock3, iconClass: "bg-accent text-white", color: "#ef4444" },
     ];
 
     return (

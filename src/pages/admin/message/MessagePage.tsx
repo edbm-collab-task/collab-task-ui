@@ -288,8 +288,8 @@ const MessagePage = () => {
     }
 
     return (
-        <div className="h-full overflow-hidden bg-bg p-0 sm:p-4">
-            <div className="flex h-full min-h-0 overflow-hidden rounded-xl bg-white shadow-sm sm:rounded-2xl">
+        <div className="h-full overflow-hidden bg-bg p-0 dark:bg-slate-950 sm:p-4">
+            <div className="flex h-full min-h-0 overflow-hidden rounded-xl bg-white shadow-sm dark:bg-slate-900 sm:rounded-2xl">
             {/* Sidebar conversations : liste + recherche + actions nouvelle conversation/groupe */}
             {showList && (
                 <ConversationSidebar
@@ -345,17 +345,17 @@ const MessagePage = () => {
             ) : (
                 // Écran vide : utile uniquement en ≥ md, sur mobile la liste occupe l'écran
                 !isMobile && (
-                <main className="flex flex-1 items-center justify-center bg-bg">
+                <main className="flex flex-1 items-center justify-center bg-bg dark:bg-slate-900">
                     <div className="text-center">
-                        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-secondary text-primary">
+                        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-secondary text-primary dark:bg-slate-800 dark:text-sky-300">
                             <MessageCircle size={28} />
                         </div>
 
-                        <h2 className="mt-5 font-semibold text-primary">
+                        <h2 className="mt-5 font-semibold text-primary dark:text-slate-100">
                             Vos messages
                         </h2>
 
-                        <p className="mt-1.5 text-sm text-gray-500">
+                        <p className="mt-1.5 text-sm text-gray-500 dark:text-slate-300">
                             Commencez une nouvelle conversation.
                         </p>
 

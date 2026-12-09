@@ -6,10 +6,12 @@ import { projectService } from "@/services/project/project.service";
 import type { TaskRes } from "@/types/task";
 import { getInitialsFromParts } from "@/utils/avatar";
 import { formatDateFull } from "@/utils/date";
+import { getOverdueTasks } from "@/utils/overdueTasks";
 
 interface Props {
     projectId?: number;
     onClose: () => void;
+    tasks?: TaskRes[];
 }
 
 interface OverdueGroup {
@@ -101,16 +103,22 @@ function OverdueTaskCard({ task, onOpenTask }: { task: TaskRes; onOpenTask: (pro
     );
 }
 
-export default function OverdueTasksModal({ projectId, onClose }: Props) {
+export default function OverdueTasksModal({ projectId, onClose, tasks: providedTasks }: Props) {
     const navigate = useNavigate();
-    const [tasks, setTasks] = useState<TaskRes[]>([]);
-    const [loading, setLoading] = useState(true);
+    const [loadedTasks, setLoadedTasks] = useState<TaskRes[]>([]);
+    const [loading, setLoading] = useState(!providedTasks);
+    const tasks = providedTasks ?? loadedTasks;
 
     // Regroupement des tâches en retard par responsable, recalculé à chaque
     // mise à jour de la liste filtrée.
     const groupedTasks = useMemo(() => groupOverdueByAssignee(tasks), [tasks]);
 
     useEffect(() => {
+        if (providedTasks) {
+            setLoading(false);
+            return;
+        }
+
         let cancelled = false;
 
         const fetchTasks = async () => {
@@ -128,21 +136,18 @@ export default function OverdueTasksModal({ projectId, onClose }: Props) {
                     taskList = allTasks.filter(t => activeIds.has(t.projectId));
                 }
                 if (cancelled) return;
-                const now = new Date();
-                const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-                const overdue = taskList.filter(t => {
-                    if (!t.dueDate || t.statusId === 3) return false;
-                    return t.dueDate < todayStr;
-                });
-                setTasks(overdue);
+                setLoadedTasks(getOverdueTasks(taskList));
                 setLoading(false);
-            } catch {
-                if (!cancelled) setLoading(false);
+            } catch (error) {
+                if (!cancelled) {
+                    console.error("Impossible de charger les tâches en retard.", error);
+                    setLoading(false);
+                }
             }
         };
         fetchTasks();
         return () => { cancelled = true; };
-    }, [projectId]);
+    }, [projectId, providedTasks]);
 
     if (loading) {
         return (
@@ -219,4 +224,3 @@ export default function OverdueTasksModal({ projectId, onClose }: Props) {
         </div>
     );
 }
-

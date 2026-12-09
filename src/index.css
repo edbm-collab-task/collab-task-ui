@@ -1,6 +1,7 @@
 @layer epr, theme, base, components, utilities;
 @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 @theme{
     --color-bg: #f3f4f6;
     --color-primary: #6b356b;
@@ -43,6 +44,41 @@ body {
     font-family: var(--font-sans);
 }
 
+:root {
+    --app-page-bg: #f3f4f6;
+    --app-page-text: #111827;
+    --app-surface: #ffffff;
+    --app-surface-muted: #f9fafb;
+    --app-surface-subtle: #f3f4f6;
+    --app-text-strong: #111827;
+    --app-text: #4b5563;
+    --app-text-muted: #9ca3af;
+    --app-border: #e5e7eb;
+    --app-kanban-todo-bg: #1e293b;
+    --app-kanban-todo-border: #475569;
+    --app-kanban-progress-bg: #172554;
+    --app-kanban-progress-border: #1e40af;
+    --app-kanban-review-bg: #422006;
+    --app-kanban-review-border: #92400e;
+    --app-kanban-done-bg: #052e25;
+    --app-kanban-done-border: #047857;
+    --app-scrollbar-track: #17263d;
+    --app-scrollbar-thumb: #64748b;
+    --app-scrollbar-thumb-hover: #94a3b8;
+}
+
+.dark {
+    --app-page-bg: #0b1220;
+    --app-page-text: #e2e8f0;
+    --app-surface: #17263d;
+    --app-surface-muted: #17263d;
+    --app-surface-subtle: #334b6b;
+    --app-text-strong: #e2e8f0;
+    --app-text: #cbd5e1;
+    --app-text-muted: #94a3b8;
+    --app-border: #3b526e;
+}
+
 /*
  * Sélecteur d'emojis (emoji-picker-react) : alignement sur la palette de
  * l'application. La couche « epr » est déclarée en tête de fichier pour que
@@ -59,4 +95,130 @@ body {
     --epr-search-input-bg-color: var(--color-bg);
     --epr-search-input-bg-color-active: #ffffff;
     --epr-emoji-size: 24px;
+}
+.dark body {
+    background-color: var(--app-page-bg);
+    color: var(--app-page-text);
+}
+
+.dark .bg-white,
+.dark .bg-gray-50,
+.dark .bg-slate-50 {
+    background-color: var(--app-surface);
+}
+
+.dark .bg-gray-100,
+.dark .bg-slate-100,
+.dark .bg-secondary,
+.dark [class~="bg-secondary/20"],
+.dark [class~="bg-secondary/30"],
+.dark [class~="bg-secondary/40"],
+.dark [class~="bg-secondary/50"],
+.dark [class~="bg-secondary/60"] {
+    background-color: var(--app-surface-subtle);
+}
+
+.dark [class~="text-primary"],
+.dark [class~="text-primary/90"],
+.dark [class~="text-primary/80"] {
+    color: var(--app-text-strong);
+}
+
+.dark [class~="text-primary/70"],
+.dark [class~="text-primary/60"] {
+    color: var(--app-text);
+}
+
+.dark [class~="text-primary/50"],
+.dark [class~="text-primary/40"],
+.dark [class~="text-primary/30"] {
+    color: var(--app-text-muted);
+}
+
+.dark [class~="text-gray-900"],
+.dark [class~="text-gray-800"],
+.dark [class~="text-gray-700"],
+.dark [class~="text-slate-900"],
+.dark [class~="text-slate-800"],
+.dark [class~="text-slate-700"] {
+    color: var(--app-text-strong);
+}
+
+.dark [class~="text-gray-600"],
+.dark [class~="text-gray-500"],
+.dark [class~="text-slate-600"],
+.dark [class~="text-slate-500"] {
+    color: var(--app-text);
+}
+
+.dark [class~="text-gray-400"],
+.dark [class~="text-slate-400"] {
+    color: var(--app-text-muted);
+}
+
+.dark .border-gray-200,
+.dark .border-slate-200,
+.dark [class~="border-secondary"],
+.dark [class~="border-secondary/60"] {
+    border-color: var(--app-border);
+}
+
+.dark input,
+.dark select,
+.dark textarea {
+    color-scheme: dark;
+}
+
+.dark .project-board-button {
+    background-color: #0369a1;
+    color: #ffffff;
+}
+
+.dark .project-board-button:hover {
+    background-color: #0284c7;
+}
+
+.dark .kanban-status-todo {
+    background-color: var(--app-kanban-todo-bg);
+    border-color: var(--app-kanban-todo-border);
+}
+
+.dark .kanban-status-progress {
+    background-color: var(--app-kanban-progress-bg);
+    border-color: var(--app-kanban-progress-border);
+}
+
+.dark .kanban-status-review {
+    background-color: var(--app-kanban-review-bg);
+    border-color: var(--app-kanban-review-border);
+}
+
+.dark .kanban-status-done {
+    background-color: var(--app-kanban-done-bg);
+    border-color: var(--app-kanban-done-border);
+}
+
+html.dark,
+html.dark * {
+    scrollbar-color: var(--app-scrollbar-thumb) var(--app-scrollbar-track);
+    scrollbar-width: thin;
+}
+
+html.dark ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+html.dark ::-webkit-scrollbar-track {
+    background-color: var(--app-scrollbar-track);
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+    border: 2px solid var(--app-scrollbar-track);
+    border-radius: 9999px;
+    background-color: var(--app-scrollbar-thumb);
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--app-scrollbar-thumb-hover);
 }
