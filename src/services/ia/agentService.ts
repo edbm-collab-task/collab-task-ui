@@ -12,6 +12,8 @@ export interface ChatMessage {
 export interface PendingAction {
     id: string;
     summary: string;
+    /** Suppression, transfert, droits... : l'interface demande une confirmation renforcée. */
+    danger?: boolean;
 }
 
 interface ChatReply {

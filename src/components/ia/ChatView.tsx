@@ -3,7 +3,7 @@ import type { KeyboardEvent } from "react";
 import ReactMarkdown from "react-markdown";
 import type { Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { ArrowUp, Check, LoaderCircle, Sparkles, X } from "lucide-react";
+import { ArrowUp, Check, LoaderCircle, Sparkles, TriangleAlert, X } from "lucide-react";
 import { cancelAction, confirmAction, errorMessage, sendMessage } from "@/services/ia/agentService";
 import type { ChatMessage, PendingAction } from "@/services/ia/agentService";
 
@@ -40,8 +40,8 @@ const markdown: Components = {
             {children}
         </a>
     ),
-    pre: ({ children }) => <pre className="my-3 overflow-x-auto rounded-xl bg-bg p-3 text-sm dark:bg-slate-950 dark:text-slate-100">{children}</pre>,
-    code: ({ children }) => <code className="rounded bg-bg px-1 py-0.5 text-[0.9em] dark:bg-slate-950 dark:text-slate-100">{children}</code>,
+    pre: ({ children }) => <pre className="my-3 overflow-x-auto rounded-xl bg-bg p-3 text-sm">{children}</pre>,
+    code: ({ children }) => <code className="rounded bg-bg px-1 py-0.5 text-[0.9em]">{children}</code>,
     table: ({ children }) => (
         <div className="my-3 overflow-x-auto rounded-xl border border-primary/15">
             <table className="w-full text-sm">{children}</table>
@@ -84,8 +84,19 @@ function ActionCard({
     const done = action.status === "confirmed" || action.status === "cancelled";
 
     return (
-        <div className="mt-3 rounded-2xl border border-primary/20 bg-white p-4 shadow-sm dark:border-slate-600 dark:bg-slate-800">
-            <p className="text-xs font-semibold uppercase tracking-wide text-accent">Action en attente</p>
+        <div
+            className={`mt-3 rounded-2xl border p-4 shadow-sm ${
+                action.danger ? "border-red-300 bg-red-50" : "border-primary/20 bg-white"
+            }`}
+        >
+            <p
+                className={`flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide ${
+                    action.danger ? "text-red-600" : "text-accent"
+                }`}
+            >
+                {action.danger && <TriangleAlert size={14} />}
+                {action.danger ? "Action sensible : à confirmer avec attention" : "Action en attente"}
+            </p>
             <p className="mt-1 text-sm">{action.summary}</p>
 
             {done ? (
@@ -99,7 +110,9 @@ function ActionCard({
                         type="button"
                         disabled={action.status === "busy"}
                         onClick={() => onDecide(true)}
-                        className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-accent disabled:opacity-60"
+                        className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-semibold text-white transition disabled:opacity-60 ${
+                            action.danger ? "bg-red-600 hover:bg-red-700" : "bg-primary hover:bg-accent"
+                        }`}
                     >
                         {action.status === "busy" ? <LoaderCircle size={16} className="animate-spin" /> : <Check size={16} />}
                         Confirmer
@@ -220,14 +233,14 @@ export default function ChatView({ firstname }: { firstname: string }) {
                                 <Sparkles size={28} />
                             </div>
                             <h2 className="mt-6 text-3xl font-bold text-primary">Bonjour {firstname}</h2>
-                            <p className="mt-2 text-gray-500 dark:text-slate-300">Comment puis-je vous aider aujourd'hui ?</p>
+                            <p className="mt-2 text-gray-500">Comment puis-je vous aider aujourd'hui ?</p>
                             <div className="mt-8 flex flex-wrap justify-center gap-2">
                                 {SUGGESTIONS.map((s) => (
                                     <button
                                         key={s}
                                         type="button"
                                         onClick={() => void send(s)}
-                                        className="rounded-full border border-primary/20 bg-white px-4 py-2 text-sm text-primary transition hover:border-accent hover:bg-secondary dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
+                                        className="rounded-full border border-primary/20 bg-white px-4 py-2 text-sm text-primary transition hover:border-accent hover:bg-secondary"
                                     >
                                         {s}
                                     </button>
@@ -239,14 +252,14 @@ export default function ChatView({ firstname }: { firstname: string }) {
                             {messages.map((m) =>
                                 m.role === "user" ? (
                                     <div key={m.id} className="flex justify-end">
-                                        <div className="max-w-[85%] whitespace-pre-wrap rounded-3xl bg-secondary/70 px-5 py-3 text-gray-900 dark:bg-slate-700 dark:text-slate-100">
+                                        <div className="max-w-[85%] whitespace-pre-wrap rounded-3xl bg-secondary/70 px-5 py-3">
                                             {m.content}
                                         </div>
                                     </div>
                                 ) : (
                                     <div key={m.id} className="flex gap-3">
                                         <Avatar />
-                                        <div className={`min-w-0 flex-1 pt-1 text-gray-900 dark:text-slate-100 ${m.error ? "text-red-600 dark:text-red-400" : ""}`}>
+                                        <div className={`min-w-0 flex-1 pt-1 ${m.error ? "text-red-600" : ""}`}>
                                             <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdown}>
                                                 {m.content}
                                             </ReactMarkdown>
@@ -270,7 +283,7 @@ export default function ChatView({ firstname }: { firstname: string }) {
 
             <div className="px-4 pb-4">
                 <div className="mx-auto w-full max-w-3xl">
-                    <div className="flex items-end gap-2 rounded-3xl border border-primary/20 bg-white p-2 shadow-md focus-within:border-accent dark:border-slate-600 dark:bg-slate-900">
+                    <div className="flex items-end gap-2 rounded-3xl border border-primary/20 bg-white p-2 shadow-md focus-within:border-accent">
                         <textarea
                             ref={textareaRef}
                             value={input}
@@ -282,7 +295,7 @@ export default function ChatView({ firstname }: { firstname: string }) {
                                 e.target.style.height = "auto";
                                 e.target.style.height = `${Math.min(e.target.scrollHeight, 160)}px`;
                             }}
-                            className="max-h-40 flex-1 resize-none bg-transparent px-3 py-2 text-gray-900 outline-none placeholder:text-gray-400 dark:text-slate-100 dark:placeholder:text-slate-400"
+                            className="max-h-40 flex-1 resize-none bg-transparent px-3 py-2 outline-none"
                         />
                         <button
                             type="button"
@@ -294,7 +307,7 @@ export default function ChatView({ firstname }: { firstname: string }) {
                             <ArrowUp size={20} />
                         </button>
                     </div>
-                    <p className="mt-2 text-center text-xs text-gray-400 dark:text-slate-400">
+                    <p className="mt-2 text-center text-xs text-gray-400">
                         L'assistant peut se tromper. Vérifiez les informations importantes.
                     </p>
                 </div>
