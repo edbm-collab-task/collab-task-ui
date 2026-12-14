@@ -31,6 +31,8 @@ import { PERM } from "@/constants/permissions";
 import { ACTN } from "@/constants/actions";
 import PermissionRoute from "@/router/PermissionRoute";
 import SelfRoute from "@/router/SelfRoute";
+import HomePage from "@/pages/home/HomePage";
+import IaPage from "@/pages/ia/IaPage";
 
 export default function Router() {
 
@@ -39,8 +41,8 @@ export default function Router() {
         <Routes>
 
             {/* Auth */}
-            <Route path="/" element={<LoginPage />} />
-            <Route path="/login" element={<LoginPage />} />
+            <Route path="/" element={<HomePage />} />
+            <Route path="/ia" element={<IaPage />} />
             <Route path="/register" element={<RegisterPage />} />
 
             {/* Admin */}
