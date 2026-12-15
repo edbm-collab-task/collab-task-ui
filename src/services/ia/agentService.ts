@@ -1,4 +1,5 @@
 import axios from "axios";
+import type { AxiosRequestConfig } from "axios";
 import { API_CONFIG, API_ENDPOINTS } from "@/api/constants";
 
 /** URL du service Python (FastAPI + CrewAI). Surchargeable via VITE_AGENT_URL dans .env. */
@@ -43,9 +44,10 @@ async function refreshAccessToken(): Promise<boolean> {
     return false;
 }
 
-async function post<T>(path: string, body: unknown): Promise<T> {
+async function post<T>(path: string, body: unknown, config?: AxiosRequestConfig): Promise<T> {
     const send = () =>
         agent.post<T>(path, body, {
+            ...config,
             headers: { Authorization: `Bearer ${localStorage.getItem("accessToken") ?? ""}` },
         });
 
@@ -60,8 +62,12 @@ async function post<T>(path: string, body: unknown): Promise<T> {
     }
 }
 
-export const sendMessage = (message: string, history: ChatMessage[]) =>
-    post<ChatReply>("/chat", { message, history });
+/** voice = true : l'agent répond en phrases courtes, adaptées à une lecture à voix haute. */
+export const sendMessage = (message: string, history: ChatMessage[], voice = false) =>
+    post<ChatReply>("/chat", { message, history, voice });
+
+/** Audio WAV de la voix française générée par le serveur (Piper). */
+export const fetchSpeech = (text: string) => post<Blob>("/voice/speak", { text }, { responseType: "blob" });
 
 export const confirmAction = (actionId: string) =>
     post<{ ok: boolean }>("/chat/confirm", { action_id: actionId });

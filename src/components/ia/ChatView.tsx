@@ -3,7 +3,8 @@ import type { KeyboardEvent } from "react";
 import ReactMarkdown from "react-markdown";
 import type { Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { ArrowUp, Check, LoaderCircle, Sparkles, TriangleAlert, X } from "lucide-react";
+import { ArrowUp, Check, LoaderCircle, Sparkles, Square, TriangleAlert, Volume2, VolumeX, X } from "lucide-react";
+import { speechSupported, toSpeakable, useSpeech } from "@/hooks/useSpeech";
 import { cancelAction, confirmAction, errorMessage, sendMessage } from "@/services/ia/agentService";
 import type { ChatMessage, PendingAction } from "@/services/ia/agentService";
 
@@ -159,8 +160,31 @@ export default function ChatView({ firstname }: { firstname: string }) {
         bottomRef.current?.scrollIntoView({ behavior: "smooth" });
     }, [messages, loading]);
 
-    const addMessage = (message: Omit<UiMessage, "id">) =>
-        setMessages((prev) => [...prev, { ...message, id: crypto.randomUUID() }]);
+    const { speakingId, speak, stop } = useSpeech();
+    const [voiceOn, setVoiceOn] = useState(() => {
+        try {
+            return localStorage.getItem("ia-voice") === "1";
+        } catch {
+            return false;
+        }
+    });
+
+    function toggleVoice() {
+        const next = !voiceOn;
+        setVoiceOn(next);
+        if (!next) stop();
+        try {
+            localStorage.setItem("ia-voice", next ? "1" : "0");
+        } catch {
+            /* stockage indisponible : le réglage ne sera pas mémorisé */
+        }
+    }
+
+    const addMessage = (message: Omit<UiMessage, "id">) => {
+        const id = crypto.randomUUID();
+        setMessages((prev) => [...prev, { ...message, id }]);
+        return id;
+    };
 
     const setActionStatus = (messageId: string, actionId: string, status: ActionStatus) =>
         setMessages((prev) =>
@@ -174,6 +198,7 @@ export default function ChatView({ firstname }: { firstname: string }) {
     async function send(text: string) {
         const content = text.trim();
         if (!content || loading) return;
+        stop(); // une nouvelle demande coupe la lecture en cours
 
         // L'historique ne contient ni les erreurs ni le message en cours d'envoi.
         const history: ChatMessage[] = messages
@@ -186,12 +211,13 @@ export default function ChatView({ firstname }: { firstname: string }) {
         setLoading(true);
 
         try {
-            const res = await sendMessage(content, history);
-            addMessage({
+            const res = await sendMessage(content, history, voiceOn);
+            const id = addMessage({
                 role: "assistant",
                 content: prettify(res.reply),
                 actions: res.pending_actions.map((a) => ({ ...a, status: "waiting" as const })),
             });
+            if (voiceOn) speak(id, toSpeakable(res.reply));
         } catch (error) {
             addMessage({ role: "assistant", content: errorMessage(error), error: true });
         } finally {
@@ -263,6 +289,18 @@ export default function ChatView({ firstname }: { firstname: string }) {
                                             <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdown}>
                                                 {m.content}
                                             </ReactMarkdown>
+                                            {speechSupported && !m.error && (
+                                                <button
+                                                    type="button"
+                                                    onClick={() =>
+                                                        speakingId === m.id ? stop() : speak(m.id, toSpeakable(m.content))
+                                                    }
+                                                    className="mt-1 inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs text-gray-500 transition hover:bg-secondary hover:text-primary"
+                                                >
+                                                    {speakingId === m.id ? <Square size={13} /> : <Volume2 size={14} />}
+                                                    {speakingId === m.id ? "Arrêter" : "Écouter"}
+                                                </button>
+                                            )}
                                             {m.actions?.map((a) => (
                                                 <ActionCard
                                                     key={a.id}
@@ -297,6 +335,19 @@ export default function ChatView({ firstname }: { firstname: string }) {
                             }}
                             className="max-h-40 flex-1 resize-none bg-transparent px-3 py-2 outline-none"
                         />
+                        {speechSupported && (
+                            <button
+                                type="button"
+                                onClick={toggleVoice}
+                                aria-label={voiceOn ? "Désactiver la réponse vocale" : "Activer la réponse vocale"}
+                                title={voiceOn ? "Réponse vocale activée" : "Réponse vocale désactivée"}
+                                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition ${
+                                    voiceOn ? "bg-secondary text-primary" : "text-gray-400 hover:bg-secondary hover:text-primary"
+                                }`}
+                            >
+                                {voiceOn ? <Volume2 size={20} /> : <VolumeX size={20} />}
+                            </button>
+                        )}
                         <button
                             type="button"
                             aria-label="Envoyer"
